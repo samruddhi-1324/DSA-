@@ -92,7 +92,7 @@ while True:
         name = input("Enter Patient Name: ")
         priority = int(input("Enter Priority (1-Critical, 2-Serious, 3-Normal): "))
 
-        h.enqueue(pid, name, priority)
+        h.enqueue(pid, name, priority)                  
 
     elif choice == 2:
         h.display_next()

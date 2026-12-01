@@ -35,8 +35,7 @@ class Supermarket:
         while temp is not None:
             if temp.pid == pid:
                 print("Product Found!")
-                print(temp.pid, temp.name,
-                      temp.quantity, temp.price)
+                print(temp.pid, temp.name,temp.quantity, temp.price)
                 return temp
 
             temp = temp.next
@@ -112,8 +111,7 @@ class Supermarket:
             temp = temp.next
 
         print("Highest Price Product:")
-        print(highest.pid, highest.name,
-              highest.quantity, highest.price)
+        print(highest.pid, highest.name,highest.quantity, highest.price)
 
     # 7. TRAVERSAL + CONDITION - Low quantity products
     def low_quantity(self, limit):
@@ -121,8 +119,7 @@ class Supermarket:
 
         while temp is not None:
             if temp.quantity < limit:
-                print(temp.pid, temp.name,
-                      temp.quantity, temp.price)
+                print(temp.pid, temp.name,temp.quantity, temp.price)
 
             temp = temp.next
 
