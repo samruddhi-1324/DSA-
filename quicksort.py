@@ -1,19 +1,33 @@
-def quick_sort(arr):
-    if len(arr) <= 1:
-        return arr
+#question 2 
 
-    pivot = arr[-1]
+partition = 0
+swaps = 0
 
-    left = []
-    right = []
+def quick_sort(arr, low, high):
+    global partition, swaps
 
-    for i in arr[:-1]:
-        if i < pivot:
-            left.append(i)
-        else:
-            right.append(i)
+    if low < high:
+        partition += 1
 
-    return quick_sort(left) + [pivot] + quick_sort(right)
+        pivot = arr[high]
+        i = low - 1
+
+        for j in range(low, high):
+            if arr[j] <= pivot:
+                i += 1
+
+                if i != j:
+                    arr[i], arr[j] = arr[j], arr[i]
+                    swaps += 1
+
+        if i + 1 != high:
+            arr[i + 1], arr[high] = arr[high], arr[i + 1]
+            swaps += 1
+
+        p = i + 1
+
+        quick_sort(arr, low, p - 1)
+        quick_sort(arr, p + 1, high)
 
 
 n = int(input("Enter number of elements: "))
@@ -21,11 +35,13 @@ n = int(input("Enter number of elements: "))
 arr = []
 
 for i in range(n):
-    x = int(input("Enter element: "))
-    arr.append(x)
+    num = int(input("Enter element: "))
+    arr.append(num)
 
 print("Original Array:", arr)
 
-arr = quick_sort(arr)
+quick_sort(arr, 0, n - 1)
 
 print("Sorted Array:", arr)
+print("Number of Partitions:", partition)
+print("Number of Swaps:", swaps)
